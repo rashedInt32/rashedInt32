@@ -14,6 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # Error cards come back as HTTP 200, so keep the last good card
+      # unless the new one is a real streak card.
+      - name: Streak card
+        run: |
+          url='https://streak-stats.demolab.com/?user=rashedInt32&theme=tokyonight&border_radius=10'
+          if curl -fsS --retry 3 -o /tmp/streak.svg "$url" && grep -q 'Current Streak' /tmp/streak.svg; then
+            mv /tmp/streak.svg profile/streak.svg
+          else
+            echo "::warning::streak card fetch failed, keeping the last one"
+          fi
+
       - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
@@ -24,6 +35,7 @@ jobs:
           fail_on_error: true
 
       - name: Commit cards
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
