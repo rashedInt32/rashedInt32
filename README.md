@@ -29,8 +29,6 @@ effect-ts services, next.js apps, postgres underneath
 
 [![GitHub Stats](./profile/stats.svg)](https://github.com/rashedInt32)
 
-[![GitHub Streak](./profile/streak.svg)](https://github.com/rashedInt32)
-
 <br>
 
 ### building
